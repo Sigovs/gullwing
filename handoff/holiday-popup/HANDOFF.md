@@ -16,7 +16,7 @@ A modal popup that shows on every page of the site. It removes itself automatica
 | Shows | 0.8 s after page load, **once per browser session** (`sessionStorage`) |
 | Closes | × button · "Got it" button · click on the backdrop · `Esc` |
 | Stops showing | **2026-12-28 00:00 America/New_York**, enforced server-side (PHP) **and** client-side (JS, for cached pages) |
-| Motion | light snowfall on a `<canvas>`, **inside the card only**; disabled under `prefers-reduced-motion` (the popup still shows) |
+| Motion | **none.** The popup appears and closes instantly, with no fade and no animation. The snowflakes are a **static** CSS background along the card's side edges (two inline SVG data URIs), with no JS and no canvas |
 | Dependencies | none: vanilla JS, does not need jQuery; reuses the theme's `.primary-btn` and the fonts the site already loads (Roboto, `abril-display` via Typekit) |
 
 **Copy** (final, from the client request; do not change it without approval):
@@ -38,6 +38,7 @@ A modal popup that shows on every page of the site. It removes itself automatica
 | `holiday-popup.php` | `template-parts/holiday-popup.php` | markup + server-side date guard |
 | `holiday-popup.js` | `assets/js/holiday-popup.js` | behaviour |
 | `_holiday-popup.scss` | (optional) | the source of the CSS above, for reference only, see the note below |
+| `holiday-popup-snow-left.svg`, `holiday-popup-snow-right.svg` | (not deployed) | readable sources of the two snowflake backgrounds; they are already inlined in the CSS as data URIs |
 
 ## Install (3 steps, no SASS compile)
 
@@ -83,12 +84,11 @@ A modal popup that shows on every page of the site. It removes itself automatica
 
 ## QA checklist (on the live site, after deploy + cache purge)
 
-- [ ] Desktop 1440: the popup appears ~1 s after load, centred above the header, snow moving inside the card only
+- [ ] Desktop 1440: the popup appears ~1 s after load, centred above the header; static snowflakes along the left and right edges, none behind the text or under the ×
 - [ ] Mobile 390 (real phone): card fits with 16 px side margins, "Got it" is full width, the page behind doesn't scroll
 - [ ] ×, "Got it", backdrop and Esc each close it
 - [ ] Reload in the same tab: the popup does **not** reappear. In a new tab or window: it appears again
 - [ ] Inner page (an inventory VDP) shows it too
-- [ ] OS "reduce motion" on: the popup shows with no snow and no fade
 - [ ] First visit with the cookie banner showing: the popup and the cookie banner do not block each other (both can be closed)
 - [ ] The accessibility widget button does not sit on top of the card
 - [ ] No console errors; the hero video, the inventory carousel and the header menu work as before

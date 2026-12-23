@@ -17,7 +17,6 @@ if (new DateTime('now', new DateTimeZone('America/New_York')) >= $holiday_popup_
 <div class="holiday-pop" id="holidayPop" role="dialog" aria-modal="true" aria-labelledby="holidayPopTitle" aria-describedby="holidayPopDesc" hidden>
   <div class="holiday-pop__backdrop" data-close></div>
   <div class="holiday-pop__card" tabindex="-1">
-    <canvas class="holiday-pop__snow" aria-hidden="true"></canvas>
     <button type="button" class="holiday-pop__close" aria-label="Close" data-close>&times;</button>
     <div class="holiday-pop__body">
       <p class="holiday-pop__eyebrow">Gullwing Motor Cars</p>
