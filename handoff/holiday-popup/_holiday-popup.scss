@@ -1,0 +1,150 @@
+// =============================================================================
+// Holiday popup — Gullwing Motor Cars (Dec 24–27, 2026 closure)
+// Drop-in: assets/scss/components/_holiday-popup.scss
+// Add to imports.scss AFTER bootstrap and base (it reuses .primary-btn as is).
+//
+// Colours below are the values the live Gullwing theme already uses
+// (header.shrink background, .primary-btn gold). If this theme has the AAN
+// kit tokens, swap the four locals for the kit tokens — no other change.
+// No CSS custom properties (AAN rule: theming is compile-time Sass).
+// =============================================================================
+
+$hp-ground:   #1a1717;            // = header.shrink background
+$hp-gold:     #b99344;            // = theme gold (nav hover, header glow)
+$hp-ink:      #fff;
+$hp-backdrop: rgba(10, 9, 9, .72);
+
+$hp-font-display: "abril-display", Georgia, serif;  // already loaded (Typekit)
+$hp-font-body:    "Roboto", Arial, sans-serif;      // already loaded
+
+$hp-ease: .35s ease;
+
+.holiday-pop {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 100000;                 // header.shrink is 99999
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  &[hidden] { display: none; }
+
+  &__backdrop {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: $hp-backdrop;
+    opacity: 0;
+    transition: opacity $hp-ease;
+  }
+
+  &__card {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    overflow: hidden;
+    padding: 56px 40px 40px;
+    background: $hp-ground;
+    color: $hp-ink;
+    text-align: center;
+    font-family: $hp-font-body;
+    border: 1px solid rgba($hp-gold, .6);
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity $hp-ease, transform $hp-ease;
+
+    &:focus { outline: none; }     // receives focus on open; ring is for the buttons
+
+    .primary-btn { margin: 0; }    // theme button, unchanged
+  }
+
+  &.is-open &__backdrop { opacity: 1; }
+  &.is-open &__card     { opacity: 1; transform: none; }
+
+  &__snow {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &__body { position: relative; }
+
+  &__eyebrow {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: $hp-gold;
+  }
+
+  &__title {
+    margin: 0 0 24px;
+    font-family: $hp-font-display;
+    font-size: 40px;
+    line-height: 1.1;
+    color: $hp-ink;
+  }
+
+  &__dates {
+    margin: 0 0 8px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: $hp-ink;
+
+    strong { font-weight: 500; color: $hp-gold; }
+  }
+
+  &__note {
+    margin: 0 0 32px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: rgba($hp-ink, .8);
+  }
+
+  &__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: $hp-ink;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: .75;
+
+    &:hover { opacity: 1; color: $hp-gold; }
+  }
+
+  &__close:focus-visible,
+  &__card .primary-btn:focus-visible {
+    outline: 2px solid $hp-ink;
+    outline-offset: 3px;
+    opacity: 1;
+  }
+
+  @media (max-width: 575px) {
+    padding: 16px;
+
+    &__card  { padding: 52px 24px 28px; }
+    &__title { font-size: 32px; margin-bottom: 20px; }
+    &__dates { font-size: 16px; }
+    &__note  { font-size: 15px; margin-bottom: 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__backdrop,
+    &__card { transition: none; }
+  }
+}
+
+body.holiday-pop-open { overflow: hidden; }

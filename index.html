@@ -185,138 +185,25 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
         color: #c49d4b !important;
     }
 </style>
-    <!-- ===== Holiday popup (AAN) — closed 12/24–12/27, reopen Mon 12/28. Stops showing 2026-12-28 00:00 America/New_York ===== -->
-    <style>
-      .holiday-pop { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 24px; }
-      .holiday-pop[hidden] { display: none; }
-      .holiday-pop__backdrop { position: absolute; inset: 0; background: rgba(10,9,9,.72); opacity: 0; transition: opacity .35s ease; }
-      .holiday-pop__card {
-        position: relative; width: 100%; max-width: 520px; overflow: hidden;
-        background: #1a1717; color: #fff; text-align: center;
-        border: 1px solid rgba(185,147,68,.6); border-radius: 12px;
-        box-shadow: 0 24px 60px rgba(0,0,0,.55);
-        padding: 56px 40px 40px;
-        font-family: "Roboto", Arial, sans-serif;
-        opacity: 0; transform: translateY(16px); transition: opacity .35s ease, transform .35s ease;
-      }
-      .holiday-pop.is-open .holiday-pop__backdrop { opacity: 1; }
-      .holiday-pop.is-open .holiday-pop__card { opacity: 1; transform: none; }
-      .holiday-pop__card:focus { outline: none; }
-      .holiday-pop__snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-      .holiday-pop__body { position: relative; }
-      .holiday-pop__eyebrow { margin: 0 0 12px; font-size: 14px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #b99344; }
-      .holiday-pop__title { margin: 0 0 24px; font-family: "abril-display", Georgia, serif; font-size: 40px; line-height: 1.1; color: #fff; }
-      .holiday-pop__dates { margin: 0 0 8px; font-size: 18px; line-height: 1.5; color: #fff; }
-      .holiday-pop__dates strong { font-weight: 500; color: #b99344; }
-      .holiday-pop__note { margin: 0 0 32px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.8); }
-      .holiday-pop__card .primary-btn { margin: 0; }
-      .holiday-pop__close {
-        position: absolute; top: 8px; right: 8px; width: 44px; height: 44px;
-        border: 0; border-radius: 50%; background: transparent; color: #fff;
-        font-size: 26px; line-height: 1; cursor: pointer; opacity: .75;
-      }
-      .holiday-pop__close:hover { opacity: 1; color: #b99344; }
-      .holiday-pop__close:focus-visible, .holiday-pop__card .primary-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; opacity: 1; }
-      body.holiday-pop-open { overflow: hidden; }
-      @media (max-width: 575px) {
-        .holiday-pop { padding: 16px; }
-        .holiday-pop__card { padding: 52px 24px 28px; }
-        .holiday-pop__title { font-size: 32px; margin-bottom: 20px; }
-        .holiday-pop__dates { font-size: 16px; }
-        .holiday-pop__note { font-size: 15px; margin-bottom: 24px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .holiday-pop__backdrop, .holiday-pop__card { transition: none; }
-      }
-    </style>
-    <div class="holiday-pop" id="holidayPop" role="dialog" aria-modal="true" aria-labelledby="holidayPopTitle" aria-describedby="holidayPopDesc" hidden>
-      <div class="holiday-pop__backdrop" data-close></div>
-      <div class="holiday-pop__card" tabindex="-1">
-        <canvas class="holiday-pop__snow" aria-hidden="true"></canvas>
-        <button type="button" class="holiday-pop__close" aria-label="Close" data-close>&times;</button>
-        <div class="holiday-pop__body">
-          <p class="holiday-pop__eyebrow">Gullwing Motor Cars</p>
-          <h2 class="holiday-pop__title" id="holidayPopTitle">Holiday Hours</h2>
-          <div id="holidayPopDesc">
-            <p class="holiday-pop__dates">The dealership is closed<br><strong>Thursday, Dec&nbsp;24 &ndash; Sunday, Dec&nbsp;27</strong></p>
-            <p class="holiday-pop__note">We will reopen on Monday, December&nbsp;28.</p>
-          </div>
-          <button type="button" class="primary-btn" data-close>Got it</button>
-        </div>
+    <!-- ===== Holiday popup — same files as handoff/holiday-popup/ ===== -->
+    <link rel="stylesheet" href="handoff/holiday-popup/holiday-popup.css">
+<div class="holiday-pop" id="holidayPop" role="dialog" aria-modal="true" aria-labelledby="holidayPopTitle" aria-describedby="holidayPopDesc" hidden>
+  <div class="holiday-pop__backdrop" data-close></div>
+  <div class="holiday-pop__card" tabindex="-1">
+    <canvas class="holiday-pop__snow" aria-hidden="true"></canvas>
+    <button type="button" class="holiday-pop__close" aria-label="Close" data-close>&times;</button>
+    <div class="holiday-pop__body">
+      <p class="holiday-pop__eyebrow">Gullwing Motor Cars</p>
+      <h2 class="holiday-pop__title" id="holidayPopTitle">Holiday Hours</h2>
+      <div id="holidayPopDesc">
+        <p class="holiday-pop__dates">The dealership is closed<br><strong>Thursday, Dec&nbsp;24 &ndash; Sunday, Dec&nbsp;27</strong></p>
+        <p class="holiday-pop__note">We will reopen on Monday, December&nbsp;28.</p>
       </div>
+      <button type="button" class="primary-btn" data-close>Got it</button>
     </div>
-    <script>
-    (function () {
-      var END = Date.UTC(2026, 11, 28, 5, 0, 0); // 2026-12-28 00:00 America/New_York (EST = UTC-5)
-      var KEY = 'holidayPop2026Seen';
-      var pop = document.getElementById('holidayPop');
-      if (!pop || Date.now() >= END) return;
-      try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
-
-      var card = pop.querySelector('.holiday-pop__card');
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var lastFocus = null, raf = null;
-
-      function focusables() { return [].slice.call(card.querySelectorAll('button')); }
-      function onKey(e) {
-        if (e.key === 'Escape') { close(); return; }
-        if (e.key === 'Tab') {
-          var f = focusables(), first = f[0], last = f[f.length - 1];
-          if (document.activeElement === card) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
-          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        }
-      }
-      function open() {
-        lastFocus = document.activeElement;
-        pop.hidden = false; document.body.classList.add('holiday-pop-open');
-        requestAnimationFrame(function () { pop.classList.add('is-open'); });
-        card.focus({ preventScroll: true });
-        document.addEventListener('keydown', onKey);
-        if (!reduce) snow();
-      }
-      function close() {
-        pop.classList.remove('is-open'); document.removeEventListener('keydown', onKey);
-        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-        setTimeout(function () {
-          pop.hidden = true; document.body.classList.remove('holiday-pop-open');
-          if (raf) cancelAnimationFrame(raf);
-          if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-        }, reduce ? 0 : 350);
-      }
-      [].forEach.call(pop.querySelectorAll('[data-close]'), function (el) { el.addEventListener('click', close); });
-
-      // light snowfall inside the card only
-      function snow() {
-        var cv = card.querySelector('canvas'), ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, flakes = [];
-        function size() {
-          W = card.offsetWidth; H = card.offsetHeight;
-          cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          var n = Math.round(W * H / 4500);
-          while (flakes.length < n) flakes.push(make(true));
-          flakes.length = n;
-        }
-        function make(anyY) {
-          return { x: Math.random() * W, y: anyY ? Math.random() * H : -4, r: .6 + Math.random() * 1.8,
-                   vy: .2 + Math.random() * .45, ph: Math.random() * 6.28, a: .15 + Math.random() * .45 };
-        }
-        function tick() {
-          ctx.clearRect(0, 0, W, H);
-          for (var i = 0; i < flakes.length; i++) {
-            var f = flakes[i];
-            f.y += f.vy; f.ph += .012; f.x += Math.sin(f.ph) * .2;
-            if (f.y > H + 4) { flakes[i] = make(false); continue; }
-            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283);
-            ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')'; ctx.fill();
-          }
-          raf = requestAnimationFrame(tick);
-        }
-        size(); window.addEventListener('resize', size); tick();
-      }
-
-      setTimeout(open, 800);
-    })();
-    </script>
+  </div>
+</div>
+    <script src="handoff/holiday-popup/holiday-popup.js" defer></script>
     <!-- ===== /Holiday popup ===== -->
 
     <header id="header" class="fixed-top ">
