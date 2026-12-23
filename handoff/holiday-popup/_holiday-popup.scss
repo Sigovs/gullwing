@@ -1,12 +1,9 @@
 // =============================================================================
 // Holiday popup — Gullwing Motor Cars (Dec 24–27, 2026 closure)
-// Drop-in: assets/scss/components/_holiday-popup.scss
-// Add to imports.scss AFTER bootstrap and base (it reuses .primary-btn as is).
-//
-// Colours below are the values the live Gullwing theme already uses
-// (header.shrink background, .primary-btn gold). If this theme has the AAN
-// kit tokens, swap the four locals for the kit tokens — no other change.
-// No CSS custom properties (AAN rule: theming is compile-time Sass).
+// SOURCE ONLY. Ship the compiled holiday-popup.css (see HANDOFF.md); this file
+// is not meant to go into the theme's SCSS tree.
+// Recompile after an edit:  npx sass --no-source-map _holiday-popup.scss holiday-popup.css
+// Colours are the live theme's own values. No CSS custom properties.
 // =============================================================================
 
 $hp-ground:   #1a1717;            // = header.shrink background
